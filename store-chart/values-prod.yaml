@@ -1,0 +1,26 @@
+# values-prod.yaml — Production VPS (k3s)
+# Usage: helm install <name> ./store-chart -f store-chart/values-prod.yaml --set store.domain="<name>.yourdomain.com"
+
+wordpress:
+  image: your-registry/wordpress-woo:v5
+  imagePullPolicy: Always     # Pull from container registry
+
+mysql:
+  storageClass: local-path    # k3s default storage class
+  storage: 5Gi                # More storage for production
+  # Use strong passwords in production — override via --set or sealed secrets
+  # password: <override>
+  # rootPassword: <override>
+
+ingress:
+  enabled: true
+  className: traefik           # k3s default ingress controller
+  # annotations:
+  #   cert-manager.io/cluster-issuer: letsencrypt-prod
+
+resources:
+  enableQuota: true            # Enforce resource quotas per store
+  maxPods: 10
+  maxPVC: 10Gi
+  cpuLimit: "4"
+  memoryLimit: 4Gi

@@ -1,0 +1,29 @@
+{{- if .Values.resources.enableQuota }}
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: store-quota
+spec:
+  hard:
+    pods: "{{ .Values.resources.maxPods }}"
+    requests.cpu: "{{ .Values.resources.cpuLimit }}"
+    requests.memory: "{{ .Values.resources.memoryLimit }}"
+    limits.cpu: "{{ .Values.resources.cpuLimit }}"
+    limits.memory: "{{ .Values.resources.memoryLimit }}"
+    persistentvolumeclaims: "3"
+    requests.storage: "{{ .Values.resources.maxPVC }}"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: store-limits
+spec:
+  limits:
+    - default:
+        cpu: "500m"
+        memory: "512Mi"
+      defaultRequest:
+        cpu: "100m"
+        memory: "128Mi"
+      type: Container
+{{- end }}

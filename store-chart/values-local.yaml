@@ -1,0 +1,17 @@
+# values-local.yaml — Local Kubernetes (Docker Desktop / Kind / Minikube)
+# Usage: helm install <name> ./store-chart -f store-chart/values-local.yaml --set store.domain="<name>.localhost"
+
+wordpress:
+  image: wordpress-woo:v5
+  imagePullPolicy: Never      # Use locally built image
+
+mysql:
+  storageClass: ""             # Use default storage class (hostpath on Docker Desktop)
+  storage: 1Gi
+
+ingress:
+  enabled: true
+  className: nginx             # nginx-ingress on local
+
+resources:
+  enableQuota: false           # Optional: enable for testing isolation

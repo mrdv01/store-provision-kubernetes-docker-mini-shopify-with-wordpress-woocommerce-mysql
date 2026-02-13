@@ -1,0 +1,28 @@
+# Default values for store-chart (shared defaults)
+store:
+  name: store-1
+  domain: store-1.localhost
+
+mysql:
+  image: mysql:8.0
+  database: wordpress
+  user: wpuser
+  password: wppassword
+  rootPassword: rootpassword
+  storage: 1Gi
+  storageClass: ""
+
+wordpress:
+  image: wordpress-woo:v5
+  imagePullPolicy: Never
+
+ingress:
+  enabled: true
+  className: nginx
+
+resources:
+  enableQuota: false
+  maxPods: 10
+  maxPVC: 5Gi
+  cpuLimit: "2"
+  memoryLimit: 2Gi
